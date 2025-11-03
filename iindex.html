@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Will You Be Mine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffdde1;
+      color: #333;
+      padding: 50px;
+    }
+    h1 {
+      color: #d6336c;
+    }
+    #buttons {
+      margin-top: 30px;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 30px;
+      margin: 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      position: relative;
+      user-select: none;
+    }
+    button#yes {
+      background-color: #28a745; 
+      color: white;
+    }
+    button#yes:hover {
+      background-color: #218838;
+    }
+    button#no {
+      background-color: #dc3545; 
+      color: white;
+      position: absolute; /* needed for movement */
+    }
+    #response {
+      margin-top: 40px;
+      font-size: 20px;
+      min-height: 40px;
+      color: #d6336c;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hey [Crush's Name] 💖</h1>
+  <p>Will you be my special someone?</p>
+  <div id="buttons">
+    <button id="yes">Yes! 💕</button>
+    <button id="no">No</button>
+  </div>
+  <div id="response"></div>
+
+  <script>
+    const noButton = document.getElementById('no');
+    const yesButton = document.getElementById('yes');
+    const buttonsContainer = document.getElementById('buttons');
+    const response = document.getElementById('response');
+
+    // Position the "No" button initially next to the Yes button
+    const yesRect = yesButton.getBoundingClientRect();
+
+    // Setting the container to relative for absolute positioning of No button
+    buttonsContainer.style.position = "relative";
+
+    // Initially place "No" button 160px to the right of "Yes"
+    noButton.style.left = "160px";
+    noButton.style.top = "0px";
+
+    noButton.addEventListener('mouseenter', () => {
+      // Get container dimensions
+      const containerRect = buttonsContainer.getBoundingClientRect();
+
+      // Random position inside container for No button to move to
+      const maxX = containerRect.width - noButton.offsetWidth;
+      const maxY = containerRect.height - noButton.offsetHeight;
+
+      // Generate random new positions to evade the mouse
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noButton.style.left = randomX + "px";
+      noButton.style.top = randomY + "px";
+    });
+
+    yesButton.addEventListener('click', () => {
+      response.textContent = "Yay! You just made my day! 💖🎉";
+      // Optional: add confetti or animation here
+    });
+
+    noButton.addEventListener('click', () => {
+      // Just in case someone manages to click No, nice fallback
+      response.textContent = "Come on, think it over! 😊";
+    });
+  </script>
+</body>
+</html>
